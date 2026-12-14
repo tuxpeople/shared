@@ -35,5 +35,16 @@
   // Let Renovate merge only when all checks are green (GitHub auto-merge
   // would merge right away on repos without required checks)
   "platformAutomerge": false,
-  "dependencyDashboardTitle": "Renovate Dashboard 🤖"
+  "dependencyDashboardTitle": "Renovate Dashboard 🤖",
+  "packageRules": [
+    {
+      // Floating tags (e.g. Chainguard `latest`) get a new digest several
+      // times a day. Collect them once a week instead of a PR per rebuild.
+      // Security fixes still come through vulnerabilityAlerts at any time.
+      "description": "Docker digest refreshes only on Monday morning (UTC)",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest"],
+      "schedule": ["* 0-5 * * 1"]
+    }
+  ]
 }
