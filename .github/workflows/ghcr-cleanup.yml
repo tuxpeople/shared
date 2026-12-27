@@ -78,7 +78,7 @@ jobs:
       # Runs first: deleting an old tagged image also removes its platform
       # manifests and referrers, so nothing is left for the next step
       - name: Delete old releases
-        uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f # v1.2.2
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           packages: ${{ steps.packages.outputs.names }}
           delete-tags: "*"
@@ -88,7 +88,7 @@ jobs:
           dry-run: ${{ inputs.dry-run }}
 
       - name: Delete untagged versions, sha-* tags and orphans
-        uses: dataaxiom/ghcr-cleanup-action@d52806a0dc70b430571a37da1fde39733ffd640f # v1.2.2
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           packages: ${{ steps.packages.outputs.names }}
           delete-untagged: true
